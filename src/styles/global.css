@@ -1464,6 +1464,26 @@ svg {
   margin: 0;
 }
 
+/* The stack is a fact, not a control: plain mono text separated by a middot, so it
+   reads like the other values and nothing in the strip looks clickable. */
+.study-meta .tags {
+  gap: 0.2rem 0;
+}
+
+.study-meta .tags li {
+  border: none;
+  padding: 0;
+  font-size: var(--step--1);
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.study-meta .tags li:not(:last-child)::after {
+  content: '·';
+  margin-inline: 0.6rem;
+  color: var(--muted);
+}
+
 /* Disclosures */
 
 .facts {
