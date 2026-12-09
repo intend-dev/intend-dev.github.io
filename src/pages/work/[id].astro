@@ -93,7 +93,7 @@ const nextLink = next
           {project.data.links.length > 0 && (
             <div>
               <dt>Links</dt>
-              <dd>
+              <dd class="meta-links">
                 {project.data.links.map((link) => (
                   <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span class="sr-only new-tab-note"> (opens in a new tab)</span></a>
                 ))}
