@@ -49,6 +49,10 @@ if len(work_links) != 1:
 elif work_links[0] not in (f"{origin}/work", f"{origin}/work/"):
     problems.append(f"the /work annotation is {work_links[0]}, not {origin}/work")
 
+project_repos = [uri for uri in uris if re.fullmatch(r"https://github\.com/intend-dev/[^/]+/?", uri)]
+if len(project_repos) != 3:
+    problems.append(f"expected 3 project repository links, found {len(project_repos)}")
+
 local = [uri for uri in uris if re.search(r"localhost|127\.0\.0\.1", uri)]
 if local:
     problems.append(f"annotations point at the print server: {', '.join(local)}")

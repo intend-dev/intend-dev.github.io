@@ -176,6 +176,27 @@ test('rejects a company the record does not contain', () => {
   assert.throws(() => buildCareerData(cv, record), CvSourceError);
 });
 
+test('rejects experience that is not reverse chronological', () => {
+  const cv = parseCv(CV);
+  cv.experience.reverse();
+  assert.throws(() => buildCareerData(cv, record), /not reverse chronological/);
+});
+
+test('rejects a period span the record does not hold', () => {
+  const cv = parseCv(CV);
+  cv.experience[1].period = 'Jan 2022 to Aug 2024';
+  assert.throws(() => buildCareerData(cv, record), /is not a span in the career record/);
+});
+
+test('sorts each certification group newest first', () => {
+  const sorted = parseRecord(RECORD.replace('| Cert A | Oct `2026` |', '| Cert A | Sep `2026` |\n| Cert Z | Oct `2026` |'));
+  const udacity = sorted.certifications.filter((c) => c.issuer === 'Udacity Institute of AI & Technology');
+  assert.deepEqual(
+    udacity.map((c) => c.name),
+    ['Cert Z', 'Cert A'],
+  );
+});
+
 test('rejects a phone-shaped string in the generated data', () => {
   const cv = parseCv(CV);
   cv.cvSummary = 'Call +48 789 495 259 for details.';

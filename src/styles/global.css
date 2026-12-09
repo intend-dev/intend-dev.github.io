@@ -1352,6 +1352,13 @@ svg {
   color: var(--muted);
 }
 
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
 .study .disclosure {
   margin-top: 3rem;
 }
@@ -1554,7 +1561,7 @@ details[open] > .fact-summary .fact-marker {
   border-top: none;
 }
 
-.cv-entry .entry-head {
+:is(.cv-entry, .cv-project) .entry-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1572,7 +1579,7 @@ details[open] > .fact-summary .fact-marker {
   margin-top: 0.15rem;
 }
 
-.cv-entry .period,
+:is(.cv-entry, .cv-project) .period,
 .cv-entry .location {
   font-family: var(--mono);
   font-size: var(--step--1);

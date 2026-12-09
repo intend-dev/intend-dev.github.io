@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import CapstoneStrip from '../../components/CapstoneStrip.astro';
 import copy from '../../data/copy.json';
 
 const projects = (await getCollection('projects', ({ data }) => data.status === 'completed' && !data.draft)).sort(
@@ -12,7 +13,7 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
 
 <BaseLayout
   title="Case studies · Francisco Mateus"
-  description="The six AI case studies of Francisco Mateus: RAG with enforced citations, agent orchestration, moderation, evaluation, fairness, retrieval benchmarks."
+  description="Case studies of Francisco Mateus: a support triage agent, a cost-aware credit model, a conditional GAN, transfer learning, a multi-agent code reviewer, and a cited RAG system."
 >
   <!-- The visible heading is the page's real heading, so the h1 names the page for the
        outline and assistive tech without repeating itself on screen. -->
@@ -24,6 +25,12 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
         {projects.map((project) => <ProjectCard project={project} />)}
       </ul>
       <p class="disclosure">{copy.work.disclosure}</p>
+    </div>
+  </section>
+  <section class="section" id="capstones">
+    <div class="wrap">
+      <SectionHeading title={copy.work.capstones} note={copy.work.capstonesNote} />
+      <CapstoneStrip />
     </div>
   </section>
 </BaseLayout>

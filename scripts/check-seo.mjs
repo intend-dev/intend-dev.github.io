@@ -31,12 +31,12 @@ const robots = requireFile('robots.txt', 'robots.txt');
 const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1].trim());
 // The six published slugs are the same deliberate list as in check-links.mjs.
 const studySlugs = [
-  'ai-budget-predicter',
-  'ai-development-harness',
   'code-review-orchestrator',
-  'multimodal-moderation',
+  'conditional-dcgan',
+  'credit-card-default',
   'nasa-mission-rag',
-  'semantic-retrieval-benchmark',
+  'pet-breed-classification',
+  'triagemate-support-triage',
 ];
 const expected = [origin + '/', origin + '/work/', ...studySlugs.map((slug) => `${origin}/work/${slug}/`)];
 const missing = expected.filter((url) => !locs.includes(url));

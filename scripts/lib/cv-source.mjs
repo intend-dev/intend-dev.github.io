@@ -13,6 +13,24 @@ const fail = (message) => {
 
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
 const untick = (text) => text.replace(/`/g, '').trim();
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const monthOf = (text, label) => {
+  const match = /^([A-Z][a-z]{2}) (\d{4})$/.exec(text);
+  if (!match || !MONTHS.includes(match[1])) fail(`${label}: "${text}" is not a "Mon YYYY" date`);
+  return Number(match[2]) * 12 + MONTHS.indexOf(match[1]);
+};
+
+const spanOf = (period, label) => {
+  const parts = period.split(/\s+to\s+/);
+  if (parts.length !== 2) fail(`${label}: period "${period}" is not "Mon YYYY to Mon YYYY|present"`);
+  const start = monthOf(parts[0], label);
+  const end = parts[1] === 'present' ? Infinity : monthOf(parts[1], label);
+  if (start > end) fail(`${label}: period "${period}" ends before it starts`);
+  return { start, end };
+};
+
+const newestFirst = (list) => [...list].sort((a, b) => monthOf(b.date, b.name) - monthOf(a.date, a.name));
 
 const sectionsOf = (markdown) => {
   const chunks = markdown.replace(/\r\n/g, '\n').split(/^## /m).slice(1);
@@ -188,29 +206,37 @@ export const parseRecord = (markdown) => {
 
   const groups = certGroupsOf(markdown);
   const certifications = [
-    ...groups.udacity.map((row) => ({
-      name: untick(row[0]),
-      issuer: 'Udacity Institute of AI & Technology',
-      date: untick(row[1] ?? ''),
-    })),
-    ...groups.stibo.map((row) => ({
-      name: untick(row[0]),
-      issuer: 'Stibo Systems',
-      date: untick(row[1] ?? ''),
-    })),
-    ...groups.serviceNow.map((row) => ({
-      name: untick(row[0]),
-      issuer: 'ServiceNow',
-      date: untick(row[1] ?? ''),
-      status: untick(row[2] ?? 'expired'),
-    })),
-    ...groups.other
-      .filter((row) => untick(row[0]) === 'ITIL v4')
-      .map((row) => ({
-        name: 'ITIL v4',
-        issuer: untick(row[1] ?? ''),
-        date: untick(row[2] ?? ''),
+    ...newestFirst(
+      groups.udacity.map((row) => ({
+        name: untick(row[0]),
+        issuer: 'Udacity Institute of AI & Technology',
+        date: untick(row[1] ?? ''),
       })),
+    ),
+    ...newestFirst(
+      groups.stibo.map((row) => ({
+        name: untick(row[0]),
+        issuer: 'Stibo Systems',
+        date: untick(row[1] ?? ''),
+      })),
+    ),
+    ...newestFirst(
+      groups.serviceNow.map((row) => ({
+        name: untick(row[0]),
+        issuer: 'ServiceNow',
+        date: untick(row[1] ?? ''),
+        status: untick(row[2] ?? 'expired'),
+      })),
+    ),
+    ...newestFirst(
+      groups.other
+        .filter((row) => untick(row[0]) === 'ITIL v4')
+        .map((row) => ({
+          name: 'ITIL v4',
+          issuer: untick(row[1] ?? ''),
+          date: untick(row[2] ?? ''),
+        })),
+    ),
   ];
 
   if (certifications.length === 0) fail('CAREER.md produced no certifications');
@@ -245,6 +271,9 @@ export const buildCareerData = (cv, record) => {
     for (const part of role.period.split(/\s+to\s+/)) {
       if (!record.careerText.includes(part)) fail(`CV.md period "${part}" (${company}) is not in the career record`);
     }
+    if (!/\sto present$/.test(role.period) && !record.careerText.includes(role.period)) {
+      fail(`CV.md period "${role.period}" (${company}) is not a span in the career record`);
+    }
     return {
       company,
       role: role.role,
@@ -252,6 +281,18 @@ export const buildCareerData = (cv, record) => {
       period: role.period,
       bullets: role.bullets,
     };
+  });
+
+  experience.forEach((cur, index) => {
+    if (index === 0) return;
+    const prev = experience[index - 1];
+    const a = spanOf(prev.period, prev.company);
+    const b = spanOf(cur.period, cur.company);
+    if (b.start > a.start || b.end > a.end) {
+      fail(
+        `CV.md experience is not reverse chronological: "${cur.company}" (${cur.period}) is listed after "${prev.company}" (${prev.period})`,
+      );
+    }
   });
 
   for (const group of cv.skillGroups) {

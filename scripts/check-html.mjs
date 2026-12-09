@@ -39,6 +39,7 @@ const EXPECTED = new Map([
     'work/index.html',
     [
       copy.work.heading,
+      copy.work.capstones,
     ],
   ],
   [

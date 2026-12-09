@@ -6,8 +6,11 @@
   },
   "work": {
     "heading": "Case studies",
-    "note": "Architecture, evaluation evidence, what broke and how it was fixed",
-    "disclosure": "The AI projects are private coursework repositories. Each write-up documents the architecture, the evidence, and the failure that changed the build. I can walk through the implementation in an interview."
+    "note": "Peer-reviewed MSc capstones with public code, plus two course projects with private code",
+    "disclosure": "Studies marked Public code link to the repository and report. Studies marked Private code are earlier MSc course projects; I can walk through their implementation in an interview.",
+    "privateNote": "The code for this course project is private. The write-up documents the architecture and the evidence; I can walk through the implementation in an interview.",
+    "capstones": "MSc capstone track",
+    "capstonesNote": "Six completed, peer-reviewed capstones, each with public code and a report"
   },
   "sections": {
     "projects": "Selected projects",
@@ -30,7 +33,7 @@
       "I've studied and explored many different fields, not to collect qualifications, but to understand how things work. Curiosity rarely respects disciplinary boundaries, and I've come to see that as an advantage: the more perspectives you develop, the more connections you begin to recognise.",
       "Back then I chose Automation and Robotics because I wanted to build and repair robots. Instead, I found myself maintaining existing machinery, keeping systems running rather than creating new ones. It wasn't the work I'd imagined, so I changed direction, and so Software became the place where I could keep solving problems, building things, and understanding the systems behind them.",
       "That experience left me with two habits I still rely on: patience when things break, and a tendency to look closer at what others might overlook.",
-      "Today, I work with Stibo STEP and master data management at Bosch while pursuing a master's degree in Artificial Intelligence. Outside work, I still continue exploring other interests that pick my curiosity.",
+      "Today, I work with Stibo STEP and master data management at Bosch while pursuing a master's degree in Artificial Intelligence. Outside work, I still continue exploring other interests that pique my curiosity.",
       "To me these interests aren't separate from the way I think about technology. They often give me different ways to approach the same problem. Whether I'm working with data, debugging a system, or learning something entirely new, I start with the same principle:",
       "Observe the system first. Then act."
     ]
@@ -42,6 +45,6 @@
   "cv": {
     "summary": "Summary",
     "projects": "Selected case studies",
-    "projectsNote": "Selected from more than 30 private Udacity and MSc projects. Each study shows the architecture, the failures, and the measured results."
+    "projectsNote": "Peer-reviewed MSc capstones with public code and reports."
   }
 }

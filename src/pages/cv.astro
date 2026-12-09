@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
@@ -11,13 +12,20 @@ const githubLabel = profile.github.replace(/^https?:\/\/(?:www\.)?/, '').replace
 const workUrl = new URL(withBase('/work'), Astro.site).toString().replace(/^https?:\/\//, '');
 const siteUrl = new URL(withBase('/'), Astro.site).toString();
 const siteLabel = new URL(siteUrl).host;
+
+// A study's public repository, keyed by the project name the CV carries. A project
+// without public code (a private study) has no entry and renders its name alone.
+const studies = await getCollection('projects', ({ data }) => data.status === 'completed' && !data.draft);
+const repoByProject = new Map(
+  studies.map((study) => [study.data.courseProject, study.data.links.find((link) => link.kind === 'repo')?.href]),
+);
 ---
 
-<BaseLayout title="CV · Francisco Mateus" description="CV of Francisco Mateus, Application Specialist · AI and Master Data." noindex>
+<BaseLayout title="CV · Francisco Mateus" description="CV of Francisco Mateus, Application Specialist and Technical Consultant (Stibo STEP, AI)." noindex>
   <div class="wrap cv-page">
     <div class="cv-header">
       <h1 class="cv-name">{profile.name}</h1>
-      <p class="cv-title">{profile.cvTitle}</p>
+      <p class="cv-title">{profile.role}</p>
       <p class="cv-contact">
         <span>{profile.location}</span>
         <a href={`mailto:${profile.email}`}><Icon name="mail" />{profile.email}</a>
@@ -62,7 +70,12 @@ const siteLabel = new URL(siteUrl).host;
       </div>
       {cvProjects.map((project) => (
         <div class="cv-project">
-          <h3>{project.name}</h3>
+          <div class="entry-head">
+            <h3>{project.name}</h3>
+            {repoByProject.get(project.name) && (
+              <a class="period" href={repoByProject.get(project.name)}>{repoByProject.get(project.name)?.replace(/^https:\/\//, '')}</a>
+            )}
+          </div>
           <p>{project.summary}</p>
           <ul>
             {project.bullets.map((bullet) => <li>{bullet}</li>)}

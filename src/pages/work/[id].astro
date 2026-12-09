@@ -47,6 +47,13 @@ const nextLink = next
       <p class="back-link"><a href={withBase('/work')}>&larr; {copy.work.heading}</a></p>
       <h1>{project.data.title}</h1>
       <p class="study-lede">{project.data.summary}</p>
+      {project.data.links.length > 0 && (
+        <p class="study-links">
+          {project.data.links.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span class="sr-only new-tab-note"> (opens in a new tab)</span></a>
+          ))}
+        </p>
+      )}
 
       <div class="study-hero">
         <div class="study-art">
@@ -59,7 +66,7 @@ const nextLink = next
 
       <CaseStudyBody project={project} html={html} />
 
-      <p class="disclosure">{copy.work.disclosure}</p>
+      {project.data.code === 'private' && <p class="disclosure">{copy.work.privateNote}</p>}
 
       <div class="study-meta">
         <dl>

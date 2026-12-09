@@ -26,7 +26,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: profile.role.replace(' · ', ', '),
+  jobTitle: 'Application Specialist and Technical Consultant',
   email: profile.email,
   url: new URL(withBase('/'), Astro.site).toString(),
   sameAs: [profile.linkedin, profile.github],
@@ -68,14 +68,14 @@ const capabilities = [
 ---
 
 <BaseLayout
-  title="Francisco Mateus · Application Specialist, AI and Master Data"
-  description="Portfolio of Francisco Mateus: application specialist for AI systems and master data, working on RAG, AI agents, evaluation, and Stibo STEP."
+  title="Francisco Mateus · Application Specialist and Technical Consultant"
+  description="Portfolio of Francisco Mateus: application specialist and technical consultant for Stibo STEP, master data, and applied AI, with public MSc AI capstones."
   jsonLd={jsonLd}
 >
   <section class="hero" id="overview">
     <HeroArt />
     <div class="wrap">
-      <p class="eyebrow">APPLICATION SPECIALIST · AI AND MASTER DATA</p>
+      <p class="eyebrow">{profile.role}</p>
       <h1>{profile.headline}</h1>
       <p class="intro">{profile.intro}</p>
       <div class="actions">

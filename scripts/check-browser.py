@@ -699,7 +699,7 @@ def main() -> int:
             f"Study page: the chain opens and closes this page ({json.dumps(nav_row)})",
             len(nav_row) == 2
             and nav_row[0]["href"] == "/#work"
-            and nav_row[1]["href"] == "/work/ai-development-harness/",
+            and nav_row[1]["href"] == "/work/credit-card-default/",
         )
 
         # The last study by order: both ends return home, the previous slot pointing at
@@ -707,7 +707,7 @@ def main() -> int:
         # the page opens at the top, and at a desktop viewport the art sits in view, so
         # the draw runs immediately on load.
         viewport(cdp, 1280, 900)
-        goto(cdp, f"{origin}work/ai-budget-predicter/?load")
+        goto(cdp, f"{origin}work/nasa-mission-rag/?load")
         last = cdp.evaluate(
             """
 (() => ({
@@ -719,11 +719,11 @@ def main() -> int:
         )
         expect(
             f"Study page: the last study returns home on both ends ({json.dumps(last['nav'])})",
-            last["nav"] == ["/work/multimodal-moderation/", "/#work"],
+            last["nav"] == ["/work/code-review-orchestrator/", "/#work"],
         )
         expect(
             f"Study page: the last study's art pairs with its card ({last['artName']})",
-            last["artName"] == "study-ai-budget-predicter",
+            last["artName"] == "study-nasa-mission-rag",
         )
         # The art sits in view at a top load, so it draws immediately: motion is
         # guaranteed to be seen on every study page.

@@ -38,19 +38,27 @@ export const experience = [
     ]
   },
   {
-    "company": "Cooperativa António Sérgio, Portugal Telecom",
-    "role": "Earlier experience",
-    "period": "Oct 2013 to Jul 2017",
+    "company": "Cooperativa António Sérgio para a Economia Social",
+    "role": "IT and Web Support",
+    "period": "Sep 2014 to Jul 2017",
     "bullets": [
-      "IT and web support (Joomla content and page layouts) and end-user technical support."
+      "Designed and implemented page layouts for usability and performance, and created and maintained content in Joomla."
     ]
   },
   {
-    "company": "Introsys",
+    "company": "Introsys - Global Control Systems Designers",
     "role": "Automation and Robotic Technician",
     "period": "Jan 2014 to Aug 2014",
     "bullets": [
       "Preemptive maintenance of industrial robots and electronic components."
+    ]
+  },
+  {
+    "company": "Portugal Telecom",
+    "role": "Technical Support",
+    "period": "Oct 2013 to Jan 2014",
+    "bullets": [
+      "Provided technical support to end-users."
     ]
   }
 ] as const;
@@ -85,14 +93,14 @@ export const certifications = [
     "date": "Oct 2026"
   },
   {
-    "name": "Model Context Protocol (MCP)",
-    "issuer": "Udacity Institute of AI & Technology",
-    "date": "Sep 2026"
-  },
-  {
     "name": "AI Engineering with Claude",
     "issuer": "Udacity Institute of AI & Technology",
     "date": "Oct 2026"
+  },
+  {
+    "name": "Model Context Protocol (MCP)",
+    "issuer": "Udacity Institute of AI & Technology",
+    "date": "Sep 2026"
   },
   {
     "name": "Deep Learning",
@@ -218,31 +226,31 @@ export const education = [
   }
 ] as const;
 
-export const cvSummary = "Certified Stibo STEP consultant with 8+ years building enterprise platforms in JavaScript. At Bosch I design the rules, workflows, and checks that keep product data accurate across regions and countries, after six years of platform development. I am completing an MSc in Artificial Intelligence, and I am open to MDM, PIM, and Stibo roles where data quality and auditable systems matter, including work that combines master data with AI.";
+export const cvSummary = "Application specialist and technical consultant with 8+ years building enterprise platforms in JavaScript, certified in Stibo STEP. At Bosch I design the rules, workflows, and checks that keep product data accurate across regions and countries, after six years of platform development. I am completing an MSc in Artificial Intelligence with public, peer-reviewed capstones, and I am open to application specialist and technical consultant roles across enterprise platforms, master data, and applied AI.";
 
 export const cvProjects = [
   {
-    "name": "Enterprise Multi-Agent Code Review Orchestrator",
-    "summary": "Multi-agent code-review system on the Claude Agent SDK: an orchestrator fetches pull requests through 2 MCP servers (GitHub, ESLint) and spawns 3 specialist subagents per changed file.",
+    "name": "TriageMate Support Request Triage Agent",
+    "summary": "Support-request triage agent in Python on the OpenAI SDK: four read-only tools, input and tool-result guards, one self-revision, and a hand-off to a person below 0.6 confidence.",
     "bullets": [
-      "Shipped across 9 run IDs; aggregated findings into validated JSON, Markdown, and HTML reports with PR scores 82, 58, and 42 of 100.",
-      "Backed by 56 unit tests and a $2.00 per-run budget cap enforced in code."
+      "Held-out run: route right on 26 of 30 requests and priority on 28 of 30, with Wilson intervals on every rate and the hand-off and injection gaps reported in the study.",
+      "Step limit, 0.5 USD budget cap, and a recorded-replay pytest suite; the seven recorded runs cost 0.074653 USD in total."
     ]
   },
   {
-    "name": "NASA Mission RAG",
-    "summary": "Retrieval-augmented system over NASA mission documents with enforced citations and a live RAGAS evaluation loop.",
+    "name": "Credit Card Default Prediction",
+    "summary": "Default-risk model on 30,000 credit-card clients: logistic regression against a tuned random forest in pipelines fit on training folds only, with the decision threshold set by error cost.",
     "bullets": [
-      "Indexed 16,497 chunks across about 6 MB of transcripts and technical reports (2,470 lines across 5 modules).",
-      "RAGAS over six stored answers, not live system output: faithfulness 0.75 and answer relevancy 0.7447; context precision 0.9999 was a self-comparison."
+      "Test ROC AUC 0.7799; a cost-tuned threshold of 0.174 raised recall from 0.3632 to 0.7159 and cut assumed error cost from 4,448 to 3,347 units.",
+      "Checked duplicate leakage (0.7796 without 21 in-train duplicates) and reported false-positive rates by sex and education."
     ]
   },
   {
-    "name": "AI Budget Predicter (Ethics)",
-    "summary": "Budget-prediction model built to test fairness, showing that accuracy can hide discrimination.",
+    "name": "Conditional DCGAN on Fashion-MNIST",
+    "summary": "Conditional GAN in PyTorch that draws a garment of a requested class, scored by a classifier trained only on real images.",
     "bullets": [
-      "156,317 samples; balanced accuracy 0.9885 with Disparate Impact 0.0149 and SPD -0.5831 against secondary-school graduates.",
-      "Reweighing restored equal opportunity (EOD 0.0000); the model card documents the target leak I found (permutation importance 0.1521)."
+      "Class agreement 0.9008 on 10,000 generated images against 0.9074 on real ones (chance 0.10), with a 0.0177 spread across three seeds.",
+      "Found that training-mode BatchNorm made outputs depend on batch composition (0.1070 on single-class batches) and moved generation to eval mode."
     ]
   }
 ] as const;

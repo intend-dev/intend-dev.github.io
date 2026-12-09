@@ -118,12 +118,12 @@ const required = [
   '404.html',
   'sitemap-index.xml',
   'sitemap-0.xml',
+  'work/triagemate-support-triage/index.html',
+  'work/credit-card-default/index.html',
+  'work/conditional-dcgan/index.html',
+  'work/pet-breed-classification/index.html',
   'work/code-review-orchestrator/index.html',
-  'work/ai-development-harness/index.html',
   'work/nasa-mission-rag/index.html',
-  'work/semantic-retrieval-benchmark/index.html',
-  'work/multimodal-moderation/index.html',
-  'work/ai-budget-predicter/index.html',
 ];
 
 for (const file of required) {

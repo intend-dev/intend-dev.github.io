@@ -99,7 +99,15 @@ for (const file of projectFiles) {
   if (orders.has(order)) problems.push(`${file}: duplicate order ${order}`);
   orders.add(order);
   if (!/^status:\s*completed$/m.test(frontmatter)) problems.push(`${file}: status is not completed`);
-  if (!/^code:\s*private$/m.test(frontmatter)) problems.push(`${file}: code is not private`);
+  const code = frontmatter.match(/^code:\s*(public|private)$/m)?.[1];
+  if (!code) problems.push(`${file}: code is neither public nor private`);
+  if (
+    code === 'public' &&
+    !(/kind:\s*repo$/m.test(frontmatter) && /href:\s*"https:\/\/github\.com\/intend-dev\//.test(frontmatter))
+  ) {
+    problems.push(`${file}: public code needs a repository link under https://github.com/intend-dev/`);
+  }
+  if (featured && code !== 'public') problems.push(`${file}: featured studies must have public code`);
   if (!/^year:\s*"2026"$/m.test(frontmatter)) problems.push(`${file}: year is not 2026`);
   if (!/^role:\s*"Solo build"$/m.test(frontmatter)) problems.push(`${file}: role is not Solo build`);
 
@@ -125,6 +133,11 @@ for (const file of projectFiles) {
 // Three featured studies is a content decision, like the six; a fourth card needs this
 // number and the profile layout revisited.
 if (featuredCount !== 3) problems.push(`Expected 3 featured studies, found ${featuredCount}.`);
+
+// The MSc capstone track on the work page links the six public capstone repositories.
+const capstoneChips = workHtml.match(/<ul[^>]*id="capstone-chips"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
+const capstoneLinks = (capstoneChips.match(/href="https:\/\/github\.com\/intend-dev\//g) ?? []).length;
+if (capstoneLinks !== 6) problems.push(`the work page lists ${capstoneLinks} capstone repositories, expected 6`);
 
 if (problems.length > 0) {
   console.error(`Facts check failed with ${problems.length} problem(s):`);
